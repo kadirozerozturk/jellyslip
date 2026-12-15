@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelly Slip — Gameplay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b3fb9cb6361a83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7F8E',
+        'on-primary': '#3B2A4D',
+        'primary-edge': '#E46A79',
+        'accent': '#FFE27A',
+        'on-accent': '#3B2A4D',
+        'accent-edge': '#E0C560',
+        'secondary': '#7FE0C3',
+        'on-secondary': '#3B2A4D',
+        'secondary-edge': '#5BBCA1',
+        'tertiary': '#B9A4FF',
+        'on-tertiary': '#3B2A4D',
+        'tertiary-edge': '#9883DC',
+        'surface': '#FFF6E9',
+        'surface-container-low': '#FFFBFF',
+        'surface-container': '#FFFDF9',
+        'surface-container-high': '#F8F0E3',
+        'on-surface': '#3B2A4D',
+        'on-surface-variant': '#513F64',
+        'outline': '#D5BEEA',
+        'outline-strong': '#3B2A4D',
+        'mint': '#7FE0C3',
+        'peach': '#FFB48A',
+        'lavender': '#B9A4FF',
+        'sky-blue': '#7CC4FF',
+        'lemon': '#FFE27A',
+        'coral': '#FF7F8E',
+        'cream': '#FFF6E9',
+        'plum': '#3B2A4D',
+        'mint-tint': '#B9FFE7',
+        'peach-tint': '#FFEDE5',
+        'lavender-tint': '#F5EEFF',
+        'sky-blue-tint': '#E7F2FF',
+        'lemon-tint': '#FFF0C5',
+        'coral-tint': '#FFECED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'jelly-squash': '240ms',
+        'jelly-slide': '380ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'jelly-squash': '0ms',
+        'jelly-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-squash': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes wobbleWorried {
+      0%, 100% { transform: rotate(-3deg) translateX(-2px); }
+      50% { transform: rotate(3deg) translateX(2px); }
+    }
+    @keyframes slideStretch {
+      0%, 100% { transform: translateX(0px) scaleX(1.12) scaleY(0.9); }
+      50% { transform: translateX(10px) scaleX(1.2) scaleY(0.84); }
+    }
+    .animate-wobble { animation: wobbleWorried 0.45s ease-in-out infinite; transform-origin: center; }
+    .animate-slide-stretch { animation: slideStretch 1.4s ease-in-out infinite; transform-origin: left center; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto relative overflow-hidden bg-gradient-to-b from-surface via-sky-blue-tint/25 to-mint-tint/30 flex flex-col justify-between pt-12 pb-8 px-page-margin">
+
+    <!-- Top HUD Bar -->
+    <header class="flex items-center justify-between gap-2 w-full">
+      <!-- Level Badge -->
+      <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container-low border-2 border-outline-strong shadow-[0_4px_10px_rgba(59,42,77,0.08)]">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">LV</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tabular-nums">14</span>
+      </div>
+
+      <!-- Star Progress Indicator -->
+      <div class="flex-1 max-w-[170px] px-3 py-2 rounded-full bg-surface-container-low border-2 border-outline-strong shadow-[0_4px_10px_rgba(59,42,77,0.08)] flex items-center gap-2">
+        <div class="flex-1 h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+          <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-mint to-accent"></div>
+        </div>
+        <div class="flex items-center gap-0.5">
+          <span class="material-symbols-outlined text-[16px] text-accent-edge" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="material-symbols-outlined text-[16px] text-accent-edge" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+          <span class="material-symbols-outlined text-[16px] text-outline" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        </div>
+      </div>
+
+      <!-- Settings / Pause Button -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pause and Settings" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border-2 border-outline-strong border-b-4 shadow-[0_4px_10px_rgba(59,42,77,0.1)] active:translate-y-[2px] transition-transform duration-button-press">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+      </button>
+    </header>
+
+    <!-- Center 6x6 Frosted Glass / Pastel Acrylic Tray -->
+    <section class="relative my-auto py-3 flex flex-col items-center">
+      <!-- Tray Outer Acrylic Frame -->
+      <div class="relative w-[344px] h-[344px] p-4 rounded-xl bg-surface-container-low/75 backdrop-blur-md border-4 border-outline-strong shadow-[0_16px_34px_rgba(59,42,77,0.14),inset_0_3px_0_rgba(255,255,255,0.95)]">
+
+        <!-- Round Exit Holes on Tray Edges (NO arrows!) -->
+        <!-- Top holes -->
+        <div class="absolute -top-2.5 left-20 w-7 h-5 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+        <div class="absolute -top-2.5 left-56 w-7 h-5 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+        <!-- Bottom holes -->
+        <div class="absolute -bottom-2.5 left-32 w-7 h-5 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+        <div class="absolute -bottom-2.5 left-72 w-7 h-5 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+        <!-- Left holes -->
+        <div class="absolute -left-2.5 top-20 w-5 h-7 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+        <div class="absolute -left-2.5 top-56 w-5 h-7 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+        <!-- Right holes (Row 3 has active "gulp" glow!) -->
+        <div class="absolute -right-3 top-32 w-6 h-9 rounded-full bg-sky-blue border-2 border-outline-strong shadow-[0_0_0_4px_rgba(124,196,255,0.45)] scale-110"></div>
+        <div class="absolute -right-2.5 top-56 w-5 h-7 rounded-full bg-plum/85 border-2 border-outline-strong shadow-inner"></div>
+
+        <!-- 6x6 Grid SVG Board with 10 Expressive Jelly Creatures -->
+        <svg viewBox="0 0 306 306" class="w-full h-full overflow-visible" aria-label="6 by 6 Jelly Slip puzzle tray">
+          <defs>
+            <radialGradient id="gMint" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#B9FFE7"></stop><stop offset="55%" stop-color="#7FE0C3"></stop><stop offset="100%" stop-color="#3CA187"></stop>
+            </radialGradient>
+            <radialGradient id="gPeach" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#FFDBC9"></stop><stop offset="55%" stop-color="#FFB48A"></stop><stop offset="100%" stop-color="#E29B73"></stop>
+            </radialGradient>
+            <radialGradient id="gLav" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#E8DEFF"></stop><stop offset="55%" stop-color="#B9A4FF"></stop><stop offset="100%" stop-color="#7D6AC0"></stop>
+            </radialGradient>
+            <radialGradient id="gSky" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#CCE5FF"></stop><stop offset="55%" stop-color="#7CC4FF"></stop><stop offset="100%" stop-color="#4C97CF"></stop>
+            </radialGradient>
+            <radialGradient id="gLemon" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#FFF0C5"></stop><stop offset="55%" stop-color="#FFE27A"></stop><stop offset="100%" stop-color="#E0C560"></stop>
+            </radialGradient>
+            <radialGradient id="gCoral" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#FFDADB"></stop><stop offset="55%" stop-color="#FF7F8E"></stop><stop offset="100%" stop-color="#E46A79"></stop>
+            </radialGradient>
+          </defs>
+
+          <!-- Subtle 6x6 Grid Cells (each cell 48px + 3.6px gap = 51px step) -->
+          <g fill="#F8F0E3" fill-opacity="0.7" stroke="#D5BEEA" stroke-width="1">
+            <!-- Row 0 -->
+            <rect x="0" y="0" width="47" height="47" rx="12"></rect><rect x="51" y="0" width="47" height="47" rx="12"></rect><rect x="102" y="0" width="47" height="47" rx="12"></rect><rect x="153" y="0" width="47" height="47" rx="12"></rect><rect x="204" y="0" width="47" height="47" rx="12"></rect><rect x="255" y="0" width="47" height="47" rx="12"></rect>
+            <!-- Row 1 -->
+            <rect x="0" y="51" width="47" height="47" rx="12"></rect><rect x="51" y="51" width="47" height="47" rx="12"></rect><rect x="102" y="51" width="47" height="47" rx="12"></rect><rect x="153" y="51" width="47" height="47" rx="12"></rect><rect x="204" y="51" width="47" height="47" rx="12"></rect><rect x="255" y="51" width="47" height="47" rx="12"></rect>
+            <!-- Row 2 -->
+            <rect x="0" y="102" width="47" height="47" rx="12"></rect><rect x="51" y="102" width="47" height="47" rx="12"></rect><rect x="102" y="102" width="47" height="47" rx="12"></rect><rect x="153" y="102" width="47" height="47" rx="12"></rect><rect x="204" y="102" width="47" height="47" rx="12"></rect><rect x="255" y="102" width="47" height="47" rx="12"></rect>
+            <!-- Row 3 -->
+            <rect x="0" y="153" width="47" height="47" rx="12"></rect><rect x="51" y="153" width="47" height="47" rx="12"></rect><rect x="102" y="153" width="47" height="47" rx="12"></rect><rect x="153" y="153" width="47" height="47" rx="12"></rect><rect x="204" y="153" width="47" height="47" rx="12"></rect><rect x="255" y="153" width="47" height="47" rx="12"></rect>
+            <!-- Row 4 -->
+            <rect x="0" y="204" width="47" height="47" rx="12"></rect><rect x="51" y="204" width="47" height="47" rx="12"></rect><rect x="102" y="204" width="47" height="47" rx="12"></rect><rect x="153" y="204" width="47" height="47" rx="12"></rect><rect x="204" y="204" width="47" height="47" rx="12"></rect><rect x="255" y="204" width="47" height="47" rx="12"></rect>
+            <!-- Row 5 -->
+            <rect x="0" y="255" width="47" height="47" rx="12"></rect><rect x="51" y="255" width="47" height="47" rx="12"></rect><rect x="102" y="255" width="47" height="47" rx="12"></rect><rect x="153" y="255" width="47" height="47" rx="12"></rect><rect x="204" y="255" width="47" height="47" rx="12"></rect><rect x="255" y="255" width="47" height="47" rx="12"></rect>
+          </g>
+
+          <!-- 1. Mint 2x1 Horizontal (Row 0, Col 0-1) — Looking UP -->
+          <g transform="translate(0, 0)">
+            <rect x="2" y="2" width="94" height="43" rx="20" fill="url(#gMint)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <ellipse cx="30" cy="10" rx="16" ry="3.5" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+            <circle cx="38" cy="21" r="6.5" fill="#FFFFFF"></circle><circle cx="60" cy="21" r="6.5" fill="#FFFFFF"></circle>
+            <circle cx="38" cy="18.5" r="3.6" fill="#3B2A4D"></circle><circle cx="60" cy="18.5" r="3.6" fill="#3B2A4D"></circle>
+            <circle cx="36.8" cy="17.2" r="1.4" fill="#FFFFFF"></circle><circle cx="58.8" cy="17.2" r="1.4" fill="#FFFFFF"></circle>
+            <path d="M45 31 Q49 34 53 31" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 2. Coral 1x1 Blob (Row 0, Col 3) — Looking RIGHT -->
+          <g transform="translate(153, 0)">
+            <rect x="2" y="2" width="43" height="43" rx="18" fill="url(#gCoral)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <ellipse cx="16" cy="10" rx="8" ry="3" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+            <circle cx="17" cy="22" r="5.5" fill="#FFFFFF"></circle><circle cx="31" cy="22" r="5.5" fill="#FFFFFF"></circle>
+            <circle cx="19" cy="22" r="3.2" fill="#3B2A4D"></circle><circle cx="33" cy="22" r="3.2" fill="#3B2A4D"></circle>
+            <path d="M21 32 Q24 35 27 32" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 3. Lemon 1x2 Vertical (Row 0-1, Col 5) — Looking DOWN -->
+          <g transform="translate(255, 0)">
+            <rect x="2" y="2" width="43" height="94" rx="20" fill="url(#gLemon)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <ellipse cx="16" cy="14" rx="8" ry="3.5" fill="#FFFFFF" fill-opacity="0.65"></ellipse>
+            <circle cx="16" cy="52" r="6" fill="#FFFFFF"></circle><circle cx="31" cy="52" r="6" fill="#FFFFFF"></circle>
+            <circle cx="16" cy="54.5" r="3.4" fill="#3B2A4D"></circle><circle cx="31" cy="54.5" r="3.4" fill="#3B2A4D"></circle>
+            <path d="M19 66 Q23.5 69 28 66" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 4. Lavender 1x2 Vertical (Row 1-2, Col 1) — Looking UP -->
+          <g transform="translate(51, 51)">
+            <rect x="2" y="2" width="43" height="94" rx="20" fill="url(#gLav)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <ellipse cx="16" cy="14" rx="8" ry="3.5" fill="#FFFFFF" fill-opacity="0.55"></ellipse>
+            <circle cx="16" cy="34" r="6" fill="#FFFFFF"></circle><circle cx="31" cy="34" r="6" fill="#FFFFFF"></circle>
+            <circle cx="16" cy="31.5" r="3.4" fill="#3B2A4D"></circle><circle cx="31" cy="31.5" r="3.4" fill="#3B2A4D"></circle>
+            <path d="M19 46 Q23.5 49 28 46" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 5. BLOCKED Peach 1x1 Blob (Row 2, Col 0) — Wobbling with Worried Face! -->
+          <g transform="translate(0, 102)">
+            <g class="animate-wobble" style="transform-box: fill-box; transform-origin: center;">
+              <rect x="2" y="2" width="43" height="43" rx="18" fill="url(#gPeach)" stroke="#3B2A4D" stroke-width="3"></rect>
+              <ellipse cx="15" cy="10" rx="7" ry="2.8" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+              <!-- Worried eyes looking right at blocking Lavender -->
+              <circle cx="17" cy="21" r="5.5" fill="#FFFFFF"></circle><circle cx="31" cy="21" r="5.5" fill="#FFFFFF"></circle>
+              <circle cx="19" cy="21" r="2.8" fill="#3B2A4D"></circle><circle cx="33" cy="21" r="2.8" fill="#3B2A4D"></circle>
+              <!-- Worried wavy mouth -->
+              <path d="M18 33 Q21 30 24 33 Q27 36 30 33" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round" fill="none"></path>
+              <!-- Tiny sweat drop -->
+              <path d="M39 8 C41 11, 42 14, 39 15 C36 14, 37 11, 39 8 Z" fill="#7CC4FF" stroke="#3B2A4D" stroke-width="1.2"></path>
+            </g>
+          </g>
+
+          <!-- 6. MID-SLIDE Sky Blue 2x1 (Row 2, Col 3-5) — Stretched Jelly Sliding Out Right! -->
+          <g transform="translate(178, 102)">
+            <!-- Motion trail droplets -->
+            <circle cx="-18" cy="22" r="5" fill="#7CC4FF" fill-opacity="0.55"></circle>
+            <circle cx="-32" cy="17" r="3" fill="#7CC4FF" fill-opacity="0.4"></circle>
+            <circle cx="-28" cy="29" r="3.5" fill="#7CC4FF" fill-opacity="0.4"></circle>
+            <g class="animate-slide-stretch" style="transform-box: fill-box; transform-origin: left center;">
+              <rect x="0" y="5" width="122" height="37" rx="18" fill="url(#gSky)" stroke="#3B2A4D" stroke-width="3"></rect>
+              <ellipse cx="44" cy="13" rx="22" ry="3.5" fill="#FFFFFF" fill-opacity="0.65"></ellipse>
+              <!-- Happy eyes looking right toward exit hole -->
+              <circle cx="84" cy="22" r="6" fill="#FFFFFF"></circle><circle cx="102" cy="22" r="6" fill="#FFFFFF"></circle>
+              <circle cx="86.5" cy="22" r="3.4" fill="#3B2A4D"></circle><circle cx="104.5" cy="22" r="3.4" fill="#3B2A4D"></circle>
+              <path d="M89 31 Q94 35 99 31" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+            </g>
+          </g>
+
+          <!-- 7. L-Shaped Coral Jelly (Row 3-4, Col 2-3) — Looking DOWN -->
+          <g transform="translate(102, 153)">
+            <path d="M22 2 H76 C88 2 94 8 94 20 V26 C94 38 88 45 76 45 H45 V76 C45 88 38 94 26 94 H20 C8 94 2 88 2 76 V22 C2 8 8 2 22 2 Z" fill="url(#gCoral)" stroke="#3B2A4D" stroke-width="3"></path>
+            <ellipse cx="32" cy="12" rx="14" ry="3.5" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+            <circle cx="16" cy="36" r="5.8" fill="#FFFFFF"></circle><circle cx="31" cy="36" r="5.8" fill="#FFFFFF"></circle>
+            <circle cx="16" cy="38.5" r="3.2" fill="#3B2A4D"></circle><circle cx="31" cy="38.5" r="3.2" fill="#3B2A4D"></circle>
+            <path d="M19 48 Q23.5 52 28 48" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 8. Mint 1x1 Blob (Row 3, Col 0) — Looking LEFT -->
+          <g transform="translate(0, 153)">
+            <rect x="2" y="2" width="43" height="43" rx="18" fill="url(#gMint)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <circle cx="16" cy="22" r="5.5" fill="#FFFFFF"></circle><circle cx="30" cy="22" r="5.5" fill="#FFFFFF"></circle>
+            <circle cx="14" cy="22" r="3.2" fill="#3B2A4D"></circle><circle cx="28" cy="22" r="3.2" fill="#3B2A4D"></circle>
+            <path d="M19 32 Q23 35 27 32" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 9. Peach 3x1 Long Jelly (Row 5, Col 0-2) — Looking LEFT -->
+          <g transform="translate(0, 255)">
+            <rect x="2" y="2" width="145" height="43" rx="20" fill="url(#gPeach)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <ellipse cx="48" cy="11" rx="26" ry="3.5" fill="#FFFFFF" fill-opacity="0.6"></ellipse>
+            <circle cx="24" cy="23" r="6" fill="#FFFFFF"></circle><circle cx="42" cy="23" r="6" fill="#FFFFFF"></circle>
+            <circle cx="21.5" cy="23" r="3.4" fill="#3B2A4D"></circle><circle cx="39.5" cy="23" r="3.4" fill="#3B2A4D"></circle>
+            <path d="M29 33 Q33 36 37 33" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+          </g>
+
+          <!-- 10. Lavender 2x1 (Row 4, Col 4-5) — Looking RIGHT -->
+          <g transform="translate(204, 204)">
+            <rect x="2" y="2" width="94" height="43" rx="20" fill="url(#gLav)" stroke="#3B2A4D" stroke-width="3"></rect>
+            <ellipse cx="32" cy="11" rx="16" ry="3.5" fill="#FFFFFF" fill-opacity="0.55"></ellipse>
+            <circle cx="54" cy="23" r="6" fill="#FFFFFF"></circle><circle cx="72" cy="23" r="6" fill="#FFFFFF"></circle>
+            <circle cx="56.5" cy="23" r="3.4" fill="#3B2A4D"></circle><circle cx="74.5" cy="23" r="3.4" fill="#3B2A4D"></circle>
+            <path d="M59 33 Q63 36 67 33" stroke="#3B2A4D" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Bottom Power-up Bar (Icon-Only + Rewarded Video) -->
+    <footer class="flex items-center justify-between gap-3 w-full">
+      <!-- Hint Lightbulb -->
+      <button type="button" aria-label="Hint" class="relative w-14 h-14 rounded-full bg-lemon-tint border-2 border-outline-strong border-b-4 border-b-accent-edge shadow-[0_6px_12px_rgba(59,42,77,0.1)] flex items-center justify-center active:translate-y-[2px] transition-transform duration-button-press">
+        <span class="material-symbols-outlined text-[26px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">lightbulb</span>
+        <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-6 h-6 px-1 rounded-full bg-surface-container-low border-2 border-outline-strong font-headline text-label-sm flex items-center justify-center tabular-nums">3</span>
+      </button>
+
+      <!-- Undo -->
+      <button type="button" aria-label="Undo" class="relative w-14 h-14 rounded-full bg-sky-blue-tint border-2 border-outline-strong border-b-4 shadow-[0_6px_12px_rgba(59,42,77,0.1)] flex items-center justify-center active:translate-y-[2px] transition-transform duration-button-press">
+        <span class="material-symbols-outlined text-[26px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">undo</span>
+        <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-6 h-6 px-1 rounded-full bg-surface-container-low border-2 border-outline-strong font-headline text-label-sm flex items-center justify-center tabular-nums">5</span>
+      </button>
+
+      <!-- Shuffle-Eyes -->
+      <button type="button" aria-label="Shuffle eyes" class="relative w-14 h-14 rounded-full bg-lavender-tint border-2 border-outline-strong border-b-4 border-b-tertiary-edge shadow-[0_6px_12px_rgba(59,42,77,0.1)] flex items-center justify-center active:translate-y-[2px] transition-transform duration-button-press">
+        <span class="material-symbols-outlined text-[26px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">visibility</span>
+        <span data-design-text-token="label-sm" class="absolute -top-1.5 -right-1.5 min-w-6 h-6 px-1 rounded-full bg-surface-container-low border-2 border-outline-strong font-headline text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </button>
+
+      <!-- Rewarded Video Bonus (+1) -->
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Watch video for +1 power-up" class="flex-1 h-14 rounded-full bg-secondary text-on-secondary border-2 border-outline-strong border-b-4 border-b-secondary-edge shadow-[0_6px_14px_rgba(59,42,77,0.12)] inline-flex items-center justify-center gap-1.5 active:translate-y-[2px] transition-transform duration-button-press">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">play_circle</span>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg">+1</span>
+      </button>
+    </footer>
+
+  </main>
+
+
+</body></html>

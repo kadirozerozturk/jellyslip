@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelly Slip — Splash &amp; Loading</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b3fb9cb6361a83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7F8E',
+        'on-primary': '#3B2A4D',
+        'primary-edge': '#E46A79',
+        'accent': '#FFE27A',
+        'on-accent': '#3B2A4D',
+        'accent-edge': '#E0C560',
+        'secondary': '#7FE0C3',
+        'on-secondary': '#3B2A4D',
+        'secondary-edge': '#5BBCA1',
+        'tertiary': '#B9A4FF',
+        'on-tertiary': '#3B2A4D',
+        'tertiary-edge': '#9883DC',
+        'surface': '#FFF6E9',
+        'surface-container-low': '#FFFBFF',
+        'surface-container': '#FFFDF9',
+        'surface-container-high': '#F8F0E3',
+        'on-surface': '#3B2A4D',
+        'on-surface-variant': '#513F64',
+        'outline': '#D5BEEA',
+        'outline-strong': '#3B2A4D',
+        'mint': '#7FE0C3',
+        'peach': '#FFB48A',
+        'lavender': '#B9A4FF',
+        'sky-blue': '#7CC4FF',
+        'lemon': '#FFE27A',
+        'coral': '#FF7F8E',
+        'cream': '#FFF6E9',
+        'plum': '#3B2A4D',
+        'mint-tint': '#B9FFE7',
+        'peach-tint': '#FFEDE5',
+        'lavender-tint': '#F5EEFF',
+        'sky-blue-tint': '#E7F2FF',
+        'lemon-tint': '#FFF0C5',
+        'coral-tint': '#FFECED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'jelly-squash': '240ms',
+        'jelly-slide': '380ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'jelly-squash': '0ms',
+        'jelly-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-squash': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes peekLeft {
+      0%, 100% { transform: translateX(0px) rotate(8deg); }
+      50% { transform: translateX(6px) rotate(12deg); }
+    }
+    @keyframes peekRight {
+      0%, 100% { transform: translateX(0px) rotate(-8deg); }
+      50% { transform: translateX(-6px) rotate(-12deg); }
+    }
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-peek-l { animation: peekLeft 3s ease-in-out infinite; }
+    .animate-peek-r { animation: peekRight 3.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto relative overflow-hidden bg-gradient-to-b from-surface via-lemon-tint/40 to-mint-tint/50 flex flex-col justify-between pt-12 pb-10 px-page-margin">
+
+    <!-- Soft decorative pastel blobs -->
+    <div class="pointer-events-none absolute -top-12 -left-10 w-44 h-44 rounded-full bg-peach-tint/70"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-14 w-48 h-48 rounded-full bg-lavender-tint/70"></div>
+
+    <!-- Top Edge Peeking Jelly (Sky Blue, looking down-left) -->
+    <div class="relative z-10 flex justify-end pr-4 pt-2">
+      <svg width="84" height="72" viewBox="0 0 84 72" fill="none" class="animate-float drop-shadow-[0_8px_14px_rgba(59,42,77,0.12)]" aria-hidden="true">
+        <defs>
+          <radialGradient id="skyPeek" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#B8E1FF"></stop>
+            <stop offset="60%" stop-color="#7CC4FF"></stop>
+            <stop offset="100%" stop-color="#4C97CF"></stop>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="72" height="60" rx="28" fill="url(#skyPeek)" stroke="#3B2A4D" stroke-width="3.5"></rect>
+        <ellipse cx="28" cy="18" rx="14" ry="5" fill="#FFFFFF" fill-opacity="0.55" transform="rotate(-12 28 18)"></ellipse>
+        <!-- Eyes looking down-left toward logo -->
+        <circle cx="30" cy="36" r="7" fill="#FFFFFF"></circle>
+        <circle cx="52" cy="36" r="7" fill="#FFFFFF"></circle>
+        <circle cx="28" cy="38" r="4" fill="#3B2A4D"></circle>
+        <circle cx="50" cy="38" r="4" fill="#3B2A4D"></circle>
+        <circle cx="26.5" cy="36" r="1.6" fill="#FFFFFF"></circle>
+        <circle cx="48.5" cy="36" r="1.6" fill="#FFFFFF"></circle>
+        <ellipse cx="21" cy="44" rx="4.5" ry="2.6" fill="#FF7F8E" fill-opacity="0.55"></ellipse>
+        <ellipse cx="61" cy="44" rx="4.5" ry="2.6" fill="#FF7F8E" fill-opacity="0.55"></ellipse>
+        <path d="M37 45 Q41 49 45 45" stroke="#3B2A4D" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+      </svg>
+    </div>
+
+    <!-- Center Logo + Hero Mascot -->
+    <section class="relative z-10 flex flex-col items-center text-center gap-5 my-auto">
+      <!-- Mascot perched above logo -->
+      <div class="animate-float">
+        <svg width="112" height="96" viewBox="0 0 112 96" fill="none" class="drop-shadow-[0_12px_20px_rgba(59,42,77,0.16)]" aria-label="Mint jelly mascot">
+          <defs>
+            <radialGradient id="mintHero" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#B9FFE7"></stop>
+              <stop offset="55%" stop-color="#7FE0C3"></stop>
+              <stop offset="100%" stop-color="#3CA187"></stop>
+            </radialGradient>
+          </defs>
+          <path d="M12 56 C12 24, 30 10, 56 10 C82 10, 100 24, 100 56 C100 78, 84 86, 56 86 C28 86, 12 78, 12 56 Z" fill="url(#mintHero)" stroke="#3B2A4D" stroke-width="4"></path>
+          <ellipse cx="38" cy="24" rx="18" ry="6.5" fill="#FFFFFF" fill-opacity="0.65" transform="rotate(-14 38 24)"></ellipse>
+          <circle cx="40" cy="48" r="9.5" fill="#FFFFFF"></circle>
+          <circle cx="72" cy="48" r="9.5" fill="#FFFFFF"></circle>
+          <circle cx="42" cy="49" r="5.2" fill="#3B2A4D"></circle>
+          <circle cx="74" cy="49" r="5.2" fill="#3B2A4D"></circle>
+          <circle cx="39.5" cy="46.5" r="2.2" fill="#FFFFFF"></circle>
+          <circle cx="71.5" cy="46.5" r="2.2" fill="#FFFFFF"></circle>
+          <ellipse cx="27" cy="59" rx="6" ry="3.5" fill="#FF7F8E" fill-opacity="0.6"></ellipse>
+          <ellipse cx="85" cy="59" rx="6" ry="3.5" fill="#FF7F8E" fill-opacity="0.6"></ellipse>
+          <path d="M49 60 Q56 67 63 60" stroke="#3B2A4D" stroke-width="3" stroke-linecap="round" fill="none"></path>
+        </svg>
+      </div>
+
+      <!-- Glossy 3D-Clay Game Title -->
+      <div class="px-7 py-4 rounded-xl bg-surface-container-low border-2 border-outline-strong border-b-[6px] border-b-outline shadow-[0_12px_28px_rgba(59,42,77,0.12),inset_0_3px_0_rgba(255,255,255,0.9)]">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tracking-tight">
+          Jelly Slip
+        </h1>
+      </div>
+    </section>
+
+    <!-- Peeking Edge Creatures (Left Coral & Right Lavender) -->
+    <div class="pointer-events-none absolute left-[-18px] top-[56%] z-10 animate-peek-l">
+      <svg width="78" height="72" viewBox="0 0 78 72" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="coralPeek" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFB2B8"></stop>
+            <stop offset="60%" stop-color="#FF7F8E"></stop>
+            <stop offset="100%" stop-color="#E46A79"></stop>
+          </radialGradient>
+        </defs>
+        <rect x="4" y="6" width="68" height="60" rx="28" fill="url(#coralPeek)" stroke="#3B2A4D" stroke-width="3.5"></rect>
+        <ellipse cx="26" cy="18" rx="12" ry="4.5" fill="#FFFFFF" fill-opacity="0.55"></ellipse>
+        <!-- Eyes looking right -->
+        <circle cx="34" cy="36" r="7" fill="#FFFFFF"></circle>
+        <circle cx="54" cy="36" r="7" fill="#FFFFFF"></circle>
+        <circle cx="36.5" cy="36" r="4" fill="#3B2A4D"></circle>
+        <circle cx="56.5" cy="36" r="4" fill="#3B2A4D"></circle>
+        <circle cx="35" cy="34" r="1.5" fill="#FFFFFF"></circle>
+        <circle cx="55" cy="34" r="1.5" fill="#FFFFFF"></circle>
+        <path d="M40 46 Q45 50 50 46" stroke="#3B2A4D" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+      </svg>
+    </div>
+
+    <div class="pointer-events-none absolute right-[-20px] top-[64%] z-10 animate-peek-r">
+      <svg width="78" height="72" viewBox="0 0 78 72" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="lavPeek" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#E8DEFF"></stop>
+            <stop offset="60%" stop-color="#B9A4FF"></stop>
+            <stop offset="100%" stop-color="#7D6AC0"></stop>
+          </radialGradient>
+        </defs>
+        <rect x="6" y="6" width="68" height="60" rx="28" fill="url(#lavPeek)" stroke="#3B2A4D" stroke-width="3.5"></rect>
+        <ellipse cx="28" cy="18" rx="12" ry="4.5" fill="#FFFFFF" fill-opacity="0.55"></ellipse>
+        <!-- Eyes looking left -->
+        <circle cx="24" cy="36" r="7" fill="#FFFFFF"></circle>
+        <circle cx="44" cy="36" r="7" fill="#FFFFFF"></circle>
+        <circle cx="21.5" cy="36" r="4" fill="#3B2A4D"></circle>
+        <circle cx="41.5" cy="36" r="4" fill="#3B2A4D"></circle>
+        <circle cx="20" cy="34" r="1.5" fill="#FFFFFF"></circle>
+        <circle cx="40" cy="34" r="1.5" fill="#FFFFFF"></circle>
+        <path d="M29 46 Q34 50 39 46" stroke="#3B2A4D" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+      </svg>
+    </div>
+
+    <!-- Bottom Jelly-Fill Progress Bar -->
+    <footer class="relative z-10 flex flex-col items-center gap-3 w-full px-4">
+      <div class="w-full h-7 rounded-full bg-surface-container-low border-2 border-outline-strong p-1 shadow-[0_4px_12px_rgba(59,42,77,0.1)]">
+        <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-mint via-lemon to-coral relative overflow-hidden border border-outline-strong/30">
+          <div class="absolute top-0.5 left-2 right-2 h-1.5 rounded-full bg-surface-container-low/60"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">bubble_chart</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">78%</span>
+      </div>
+    </footer>
+
+  </main>
+
+
+</body></html>

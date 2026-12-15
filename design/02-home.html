@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelly Slip — Home Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b3fb9cb6361a83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7F8E',
+        'on-primary': '#3B2A4D',
+        'primary-edge': '#E46A79',
+        'accent': '#FFE27A',
+        'on-accent': '#3B2A4D',
+        'accent-edge': '#E0C560',
+        'secondary': '#7FE0C3',
+        'on-secondary': '#3B2A4D',
+        'secondary-edge': '#5BBCA1',
+        'tertiary': '#B9A4FF',
+        'on-tertiary': '#3B2A4D',
+        'tertiary-edge': '#9883DC',
+        'surface': '#FFF6E9',
+        'surface-container-low': '#FFFBFF',
+        'surface-container': '#FFFDF9',
+        'surface-container-high': '#F8F0E3',
+        'on-surface': '#3B2A4D',
+        'on-surface-variant': '#513F64',
+        'outline': '#D5BEEA',
+        'outline-strong': '#3B2A4D',
+        'mint': '#7FE0C3',
+        'peach': '#FFB48A',
+        'lavender': '#B9A4FF',
+        'sky-blue': '#7CC4FF',
+        'lemon': '#FFE27A',
+        'coral': '#FF7F8E',
+        'cream': '#FFF6E9',
+        'plum': '#3B2A4D',
+        'mint-tint': '#B9FFE7',
+        'peach-tint': '#FFEDE5',
+        'lavender-tint': '#F5EEFF',
+        'sky-blue-tint': '#E7F2FF',
+        'lemon-tint': '#FFF0C5',
+        'coral-tint': '#FFECED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'jelly-squash': '240ms',
+        'jelly-slide': '380ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'jelly-squash': '0ms',
+        'jelly-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-squash': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes idleBreathe {
+      0%, 100% { transform: scale(1, 1) translateY(0px); }
+      50% { transform: scale(1.04, 0.96) translateY(3px); }
+    }
+    @keyframes blinkEyes {
+      0%, 46%, 50%, 100% { transform: scaleY(1); }
+      48% { transform: scaleY(0.12); }
+    }
+    .jelly-breathe { animation: idleBreathe 2.8s ease-in-out infinite; transform-origin: center bottom; }
+    .jelly-blink { animation: blinkEyes 4.5s ease-in-out infinite; transform-origin: center; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto relative overflow-hidden bg-gradient-to-b from-surface via-surface to-peach-tint/45 flex flex-col justify-between pt-12 pb-8 px-page-margin">
+
+    <!-- Top Utility Bar -->
+    <header class="flex items-center justify-between w-full">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low border-2 border-outline-strong shadow-[0_4px_10px_rgba(59,42,77,0.08)]">
+        <span class="material-symbols-outlined text-[20px] text-accent-edge" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface tabular-nums">42</span>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-low text-on-surface border-2 border-outline-strong border-b-4 shadow-[0_4px_10px_rgba(59,42,77,0.1),inset_0_2px_0_rgba(255,255,255,0.85)] active:translate-y-[2px] transition-transform duration-button-press ease-button-press">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">settings</span>
+      </button>
+    </header>
+
+    <!-- Game Logo -->
+    <section class="flex flex-col items-center text-center mt-2">
+      <div class="px-7 py-3 rounded-xl bg-surface-container-low border-2 border-outline-strong border-b-[5px] border-b-outline shadow-[0_8px_20px_rgba(59,42,77,0.1),inset_0_2px_0_rgba(255,255,255,0.9)]">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">
+          Jelly Slip
+        </h1>
+      </div>
+    </section>
+
+    <!-- Idle Jelly Character Stage -->
+    <section class="flex flex-col items-center justify-center my-auto py-4 relative">
+      <!-- Pastel Cushion Shadow -->
+      <div class="w-44 h-10 rounded-full bg-mint-tint border-2 border-outline-strong/20 translate-y-24 shadow-[0_8px_20px_rgba(59,42,77,0.08)]"></div>
+
+      <!-- Idle Mint Jelly -->
+      <div class="jelly-breathe -mt-10">
+        <svg width="156" height="140" viewBox="0 0 156 140" fill="none" class="drop-shadow-[0_14px_24px_rgba(59,42,77,0.16)]" aria-label="Idle mint jelly character">
+          <defs>
+            <radialGradient id="homeMint" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#B9FFE7"></stop>
+              <stop offset="55%" stop-color="#7FE0C3"></stop>
+              <stop offset="100%" stop-color="#3CA187"></stop>
+            </radialGradient>
+          </defs>
+          <path d="M18 84 C18 36, 44 14, 78 14 C112 14, 138 36, 138 84 C138 114, 114 126, 78 126 C42 126, 18 114, 18 84 Z" fill="url(#homeMint)" stroke="#3B2A4D" stroke-width="4.5"></path>
+          <ellipse cx="52" cy="34" rx="24" ry="8" fill="#FFFFFF" fill-opacity="0.65" transform="rotate(-14 52 34)"></ellipse>
+          <!-- Eyes with blink -->
+          <g class="jelly-blink" style="transform-box: fill-box; transform-origin: center;">
+            <circle cx="56" cy="68" r="13" fill="#FFFFFF"></circle>
+            <circle cx="100" cy="68" r="13" fill="#FFFFFF"></circle>
+            <circle cx="59" cy="67" r="7" fill="#3B2A4D"></circle>
+            <circle cx="103" cy="67" r="7" fill="#3B2A4D"></circle>
+            <circle cx="56" cy="63.5" r="2.8" fill="#FFFFFF"></circle>
+            <circle cx="100" cy="63.5" r="2.8" fill="#FFFFFF"></circle>
+          </g>
+          <!-- Blush -->
+          <ellipse cx="38" cy="83" rx="8" ry="4.5" fill="#FF7F8E" fill-opacity="0.6"></ellipse>
+          <ellipse cx="118" cy="83" rx="8" ry="4.5" fill="#FF7F8E" fill-opacity="0.6"></ellipse>
+          <!-- Happy mouth -->
+          <path d="M68 85 Q78 95 88 85" stroke="#3B2A4D" stroke-width="3.8" stroke-linecap="round" fill="none"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Primary Play CTA + Bottom Icon Dock -->
+    <section class="flex flex-col gap-5 w-full">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-primary text-on-primary border-2 border-outline-strong border-b-[6px] border-b-primary-edge shadow-[0_10px_24px_rgba(255,127,142,0.35),inset_0_3px_0_rgba(255,255,255,0.65)] active:translate-y-[3px] transition-transform duration-button-press ease-button-press">
+        <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+        <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">Play</span>
+        <span data-design-text-token="label-lg" class="px-3 py-1 rounded-full bg-surface-container-low/85 border border-outline-strong font-headline text-label-lg tabular-nums">14</span>
+      </button>
+
+      <!-- Bottom 3 Icon-Driven Actions -->
+      <nav aria-label="Main menu actions" class="grid grid-cols-3 gap-3">
+        <!-- Daily Reward Chest -->
+        <button type="button" class="relative flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-lg bg-lemon-tint border-2 border-outline-strong border-b-4 border-b-accent-edge shadow-[0_4px_10px_rgba(59,42,77,0.08)] active:translate-y-[2px] transition-transform duration-button-press">
+          <span class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-primary border-2 border-outline-strong"></span>
+          <span class="material-symbols-outlined text-[26px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">redeem</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Daily</span>
+        </button>
+
+        <!-- Collection -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-lg bg-lavender-tint border-2 border-outline-strong border-b-4 border-b-tertiary-edge shadow-[0_4px_10px_rgba(59,42,77,0.08)] active:translate-y-[2px] transition-transform duration-button-press">
+          <span class="material-symbols-outlined text-[26px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">grid_view</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Jellies</span>
+        </button>
+
+        <!-- Shop -->
+        <button type="button" class="flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-lg bg-mint-tint border-2 border-outline-strong border-b-4 border-b-secondary-edge shadow-[0_4px_10px_rgba(59,42,77,0.08)] active:translate-y-[2px] transition-transform duration-button-press">
+          <span class="material-symbols-outlined text-[26px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">storefront</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Shop</span>
+        </button>
+      </nav>
+    </section>
+
+  </main>
+
+
+</body></html>

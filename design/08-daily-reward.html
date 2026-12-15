@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelly Slip — Daily Reward</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b3fb9cb6361a83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7F8E',
+        'on-primary': '#3B2A4D',
+        'primary-edge': '#E46A79',
+        'accent': '#FFE27A',
+        'on-accent': '#3B2A4D',
+        'accent-edge': '#E0C560',
+        'secondary': '#7FE0C3',
+        'on-secondary': '#3B2A4D',
+        'secondary-edge': '#5BBCA1',
+        'tertiary': '#B9A4FF',
+        'on-tertiary': '#3B2A4D',
+        'tertiary-edge': '#9883DC',
+        'surface': '#FFF6E9',
+        'surface-container-low': '#FFFBFF',
+        'surface-container': '#FFFDF9',
+        'surface-container-high': '#F8F0E3',
+        'on-surface': '#3B2A4D',
+        'on-surface-variant': '#513F64',
+        'outline': '#D5BEEA',
+        'outline-strong': '#3B2A4D',
+        'mint': '#7FE0C3',
+        'peach': '#FFB48A',
+        'lavender': '#B9A4FF',
+        'sky-blue': '#7CC4FF',
+        'lemon': '#FFE27A',
+        'coral': '#FF7F8E',
+        'cream': '#FFF6E9',
+        'plum': '#3B2A4D',
+        'mint-tint': '#B9FFE7',
+        'peach-tint': '#FFEDE5',
+        'lavender-tint': '#F5EEFF',
+        'sky-blue-tint': '#E7F2FF',
+        'lemon-tint': '#FFF0C5',
+        'coral-tint': '#FFECED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'jelly-squash': '240ms',
+        'jelly-slide': '380ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'jelly-squash': '0ms',
+        'jelly-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-squash': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto relative overflow-hidden bg-gradient-to-b from-lemon-tint/45 via-surface to-peach-tint/35 flex flex-col justify-between pt-12 pb-8 px-page-margin">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-11 h-11 rounded-full bg-surface-container-low border-2 border-outline-strong border-b-4 flex items-center justify-center shadow-[0_4px_10px_rgba(59,42,77,0.08)]">
+        <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+      </button>
+
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+        Daily
+      </h1>
+
+      <div class="w-11 h-11"></div>
+    </header>
+
+    <!-- 7-Day Streak Grid -->
+    <section class="my-auto flex flex-col gap-3">
+      <div class="grid grid-cols-3 gap-3">
+        <!-- Day 1 (Claimed) -->
+        <div class="p-3 rounded-lg bg-mint-tint/60 border-2 border-outline flex flex-col items-center gap-1.5 opacity-80">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">1</span>
+          <span class="material-symbols-outlined text-[28px] text-secondary-edge" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">+10</span>
+        </div>
+
+        <!-- Day 2 (Claimed) -->
+        <div class="p-3 rounded-lg bg-mint-tint/60 border-2 border-outline flex flex-col items-center gap-1.5 opacity-80">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">2</span>
+          <span class="material-symbols-outlined text-[28px] text-secondary-edge" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">+1</span>
+        </div>
+
+        <!-- Day 3 (Claimed) -->
+        <div class="p-3 rounded-lg bg-mint-tint/60 border-2 border-outline flex flex-col items-center gap-1.5 opacity-80">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">3</span>
+          <span class="material-symbols-outlined text-[28px] text-secondary-edge" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">+15</span>
+        </div>
+
+        <!-- Day 4 (TODAY - Highlighted with Glow) -->
+        <div class="relative p-3 rounded-lg bg-lemon-tint border-2 border-outline-strong ring-4 ring-accent/60 shadow-[0_10px_22px_rgba(224,197,96,0.45)] flex flex-col items-center gap-1.5">
+          <span class="absolute -top-2 px-2 py-0.5 rounded-full bg-primary border border-outline-strong text-[10px] font-headline text-on-primary">TODAY</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface pt-1">4</span>
+          <span class="material-symbols-outlined text-[32px] text-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;">redeem</span>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">+25</span>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="p-3 rounded-lg bg-surface-container-low border-2 border-outline flex flex-col items-center gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">5</span>
+          <span class="material-symbols-outlined text-[28px] text-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;">lightbulb</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">+2</span>
+        </div>
+
+        <!-- Day 6 -->
+        <div class="p-3 rounded-lg bg-surface-container-low border-2 border-outline flex flex-col items-center gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">6</span>
+          <span class="material-symbols-outlined text-[28px] text-on-surface-variant" style="font-variation-settings: &#39;FILL&#39; 1;">undo</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">+3</span>
+        </div>
+      </div>
+
+      <!-- Day 7 Grand Chest -->
+      <div class="p-4 rounded-xl bg-lavender-tint border-2 border-outline-strong shadow-[0_8px_18px_rgba(59,42,77,0.08)] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-md bg-surface-container-low border-2 border-outline-strong flex items-center justify-center">
+            <span class="material-symbols-outlined text-[30px] text-tertiary-edge" style="font-variation-settings: &#39;FILL&#39; 1;">inventory_2</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface block">Day 7</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Mystery Jelly</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-[28px] text-accent-edge" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+      </div>
+    </section>
+
+    <!-- Claim CTA -->
+    <footer class="w-full">
+      <button data-component-id="button-accent" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-accent text-on-accent border-2 border-outline-strong border-b-[6px] border-b-accent-edge shadow-[0_10px_22px_rgba(224,197,96,0.35),inset_0_3px_0_rgba(255,255,255,0.7)] active:translate-y-[3px] transition-transform duration-button-press">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">redeem</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md">Claim</span>
+      </button>
+    </footer>
+
+  </main>
+
+
+</body></html>

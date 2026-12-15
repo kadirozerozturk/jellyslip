@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelly Slip — Collection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9b3fb9cb6361a83c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF7F8E',
+        'on-primary': '#3B2A4D',
+        'primary-edge': '#E46A79',
+        'accent': '#FFE27A',
+        'on-accent': '#3B2A4D',
+        'accent-edge': '#E0C560',
+        'secondary': '#7FE0C3',
+        'on-secondary': '#3B2A4D',
+        'secondary-edge': '#5BBCA1',
+        'tertiary': '#B9A4FF',
+        'on-tertiary': '#3B2A4D',
+        'tertiary-edge': '#9883DC',
+        'surface': '#FFF6E9',
+        'surface-container-low': '#FFFBFF',
+        'surface-container': '#FFFDF9',
+        'surface-container-high': '#F8F0E3',
+        'on-surface': '#3B2A4D',
+        'on-surface-variant': '#513F64',
+        'outline': '#D5BEEA',
+        'outline-strong': '#3B2A4D',
+        'mint': '#7FE0C3',
+        'peach': '#FFB48A',
+        'lavender': '#B9A4FF',
+        'sky-blue': '#7CC4FF',
+        'lemon': '#FFE27A',
+        'coral': '#FF7F8E',
+        'cream': '#FFF6E9',
+        'plum': '#3B2A4D',
+        'mint-tint': '#B9FFE7',
+        'peach-tint': '#FFEDE5',
+        'lavender-tint': '#F5EEFF',
+        'sky-blue-tint': '#E7F2FF',
+        'lemon-tint': '#FFF0C5',
+        'coral-tint': '#FFECED',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '12px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Cabin"', 'sans-serif'],
+        'label': ['"Cabin"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'jelly-squash': '240ms',
+        'jelly-slide': '380ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'jelly-squash': '0ms',
+        'jelly-slide': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-squash': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'jelly-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Cabin:wght@500;600;700&amp;family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-screen w-full max-w-[390px] mx-auto relative overflow-hidden bg-gradient-to-b from-surface via-lavender-tint/30 to-mint-tint/30 flex flex-col gap-5 pt-12 pb-8 px-page-margin">
+
+    <!-- Top Header + Progress Bar -->
+    <header class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back" class="w-11 h-11 rounded-full bg-surface-container-low border-2 border-outline-strong border-b-4 flex items-center justify-center shadow-[0_4px_10px_rgba(59,42,77,0.08)]">
+          <span class="material-symbols-outlined text-[22px]">chevron_left</span>
+        </button>
+
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">
+          Jellies
+        </h1>
+
+        <div class="px-3 py-1.5 rounded-full bg-surface-container-low border-2 border-outline-strong">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">6/9</span>
+        </div>
+      </div>
+
+      <!-- Collection Progress Bar -->
+      <div class="w-full h-3.5 rounded-full bg-surface-container-low border-2 border-outline-strong p-0.5">
+        <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-mint to-lavender"></div>
+      </div>
+    </header>
+
+    <!-- Tap-to-View Detail Card with Big Portrait & Rarity Glow -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-5 rounded-xl bg-surface-container-low border-2 border-outline-strong shadow-[0_12px_28px_rgba(59,42,77,0.12),inset_0_2px_0_rgba(255,255,255,0.95)] flex items-center gap-4">
+      <!-- Portrait with Rarity Glow -->
+      <div class="relative w-24 h-24 shrink-0 rounded-lg bg-mint-tint border-2 border-outline-strong flex items-center justify-center shadow-[0_0_20px_rgba(127,224,195,0.65)]">
+        <svg width="72" height="64" viewBox="0 0 72 64" fill="none" aria-label="Mochi jelly portrait">
+          <rect x="6" y="6" width="60" height="52" rx="24" fill="#7FE0C3" stroke="#3B2A4D" stroke-width="3.2"></rect>
+          <ellipse cx="25" cy="16" rx="11" ry="4" fill="#FFFFFF" fill-opacity="0.65"></ellipse>
+          <circle cx="26" cy="31" r="6" fill="#FFFFFF"></circle><circle cx="46" cy="31" r="6" fill="#FFFFFF"></circle>
+          <circle cx="27" cy="31" r="3.4" fill="#3B2A4D"></circle><circle cx="47" cy="31" r="3.4" fill="#3B2A4D"></circle>
+          <ellipse cx="18" cy="39" rx="4" ry="2.4" fill="#FF7F8E" fill-opacity="0.6"></ellipse>
+          <ellipse cx="54" cy="39" rx="4" ry="2.4" fill="#FF7F8E" fill-opacity="0.6"></ellipse>
+          <path d="M31 40 Q36 45 41 40" stroke="#3B2A4D" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+        </svg>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <div class="inline-flex items-center gap-1 self-start px-2.5 py-0.5 rounded-full bg-lemon-tint border border-outline-strong">
+          <span class="material-symbols-outlined text-[14px] text-accent-edge" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Rare</span>
+        </div>
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Mochi</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Soft mint &amp; extra bouncy.</p>
+      </div>
+    </section>
+
+    <!-- 3x3 Grid of Unlockable Jellies (Unlocked + Locked Silhouettes) -->
+    <section aria-label="Jelly collection grid" class="grid grid-cols-3 gap-3">
+      <!-- 1. Unlocked (Selected) -->
+      <button type="button" class="aspect-square rounded-lg bg-mint-tint border-2 border-outline-strong ring-4 ring-mint/45 flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="48" height="44" viewBox="0 0 48 44" fill="none"><rect x="4" y="4" width="40" height="36" rx="16" fill="#7FE0C3" stroke="#3B2A4D" stroke-width="2.5"></rect><circle cx="17" cy="21" r="3" fill="#3B2A4D"></circle><circle cx="31" cy="21" r="3" fill="#3B2A4D"></circle><path d="M21 28 Q24 31 27 28" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mochi</span>
+      </button>
+
+      <!-- 2. Unlocked -->
+      <button type="button" class="aspect-square rounded-lg bg-coral-tint border-2 border-outline-strong flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="48" height="44" viewBox="0 0 48 44" fill="none"><rect x="4" y="4" width="40" height="36" rx="16" fill="#FF7F8E" stroke="#3B2A4D" stroke-width="2.5"></rect><circle cx="17" cy="21" r="3" fill="#3B2A4D"></circle><circle cx="31" cy="21" r="3" fill="#3B2A4D"></circle><path d="M21 28 Q24 31 27 28" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Berry</span>
+      </button>
+
+      <!-- 3. Unlocked -->
+      <button type="button" class="aspect-square rounded-lg bg-lemon-tint border-2 border-outline-strong flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="48" height="44" viewBox="0 0 48 44" fill="none"><rect x="4" y="4" width="40" height="36" rx="16" fill="#FFE27A" stroke="#3B2A4D" stroke-width="2.5"></rect><circle cx="17" cy="21" r="3" fill="#3B2A4D"></circle><circle cx="31" cy="21" r="3" fill="#3B2A4D"></circle><path d="M21 28 Q24 31 27 28" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Yuzu</span>
+      </button>
+
+      <!-- 4. Unlocked -->
+      <button type="button" class="aspect-square rounded-lg bg-lavender-tint border-2 border-outline-strong flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="48" height="44" viewBox="0 0 48 44" fill="none"><rect x="4" y="4" width="40" height="36" rx="16" fill="#B9A4FF" stroke="#3B2A4D" stroke-width="2.5"></rect><circle cx="17" cy="21" r="3" fill="#3B2A4D"></circle><circle cx="31" cy="21" r="3" fill="#3B2A4D"></circle><path d="M21 28 Q24 31 27 28" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Taro</span>
+      </button>
+
+      <!-- 5. Unlocked -->
+      <button type="button" class="aspect-square rounded-lg bg-sky-blue-tint border-2 border-outline-strong flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="48" height="44" viewBox="0 0 48 44" fill="none"><rect x="4" y="4" width="40" height="36" rx="16" fill="#7CC4FF" stroke="#3B2A4D" stroke-width="2.5"></rect><circle cx="17" cy="21" r="3" fill="#3B2A4D"></circle><circle cx="31" cy="21" r="3" fill="#3B2A4D"></circle><path d="M21 28 Q24 31 27 28" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Soda</span>
+      </button>
+
+      <!-- 6. Unlocked -->
+      <button type="button" class="aspect-square rounded-lg bg-peach-tint border-2 border-outline-strong flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="48" height="44" viewBox="0 0 48 44" fill="none"><rect x="4" y="4" width="40" height="36" rx="16" fill="#FFB48A" stroke="#3B2A4D" stroke-width="2.5"></rect><circle cx="17" cy="21" r="3" fill="#3B2A4D"></circle><circle cx="31" cy="21" r="3" fill="#3B2A4D"></circle><path d="M21 28 Q24 31 27 28" stroke="#3B2A4D" stroke-width="2" stroke-linecap="round"></path></svg>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Momo</span>
+      </button>
+
+      <!-- 7. Locked Silhouette -->
+      <div class="aspect-square rounded-lg bg-surface-container-high border-2 border-outline flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="46" height="42" viewBox="0 0 48 44" fill="none" class="opacity-30"><rect x="4" y="4" width="40" height="36" rx="16" fill="#3B2A4D"></rect></svg>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+      </div>
+
+      <!-- 8. Locked Silhouette -->
+      <div class="aspect-square rounded-lg bg-surface-container-high border-2 border-outline flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="46" height="42" viewBox="0 0 48 44" fill="none" class="opacity-30"><rect x="4" y="4" width="40" height="36" rx="16" fill="#3B2A4D"></rect></svg>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+      </div>
+
+      <!-- 9. Locked Silhouette -->
+      <div class="aspect-square rounded-lg bg-surface-container-high border-2 border-outline flex flex-col items-center justify-center gap-1 p-2">
+        <svg width="46" height="42" viewBox="0 0 48 42" fill="none" class="opacity-30"><rect x="4" y="4" width="40" height="34" rx="16" fill="#3B2A4D"></rect></svg>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant">lock</span>
+      </div>
+    </section>
+
+  </main>
+
+
+</body></html>
