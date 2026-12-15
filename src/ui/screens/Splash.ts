@@ -6,7 +6,9 @@ import { Screen } from '../router';
 export class SplashScreen implements Screen {
   readonly root: HTMLElement;
   private barEl!: HTMLElement;
-  private timer?: number;
+  private pctEl!: HTMLElement;
+  private rafId?: number;
+  private doneTimer?: number;
 
   constructor(
     parent: HTMLElement,
@@ -47,24 +49,67 @@ export class SplashScreen implements Screen {
           ${renderJellySvg('lavender', 58, { gaze: 'left' })}
         </div>
 
-        <footer class="relative z-10 flex flex-col items-center gap-3 w-full px-4">
+        <footer class="relative z-10 flex flex-col items-center gap-2 w-full px-4">
           <div class="w-full h-7 rounded-full bg-surface-container-low border-2 border-outline-strong p-1 shadow-[0_6px_14px_rgba(59,42,77,0.1)]">
-            <div data-role="bar" class="h-full w-1/5 rounded-full bg-gradient-to-r from-mint via-lemon to-coral transition-all duration-700 ease-out"></div>
+            <div data-role="bar" class="h-full w-0 rounded-full bg-gradient-to-r from-mint via-lemon to-coral"></div>
           </div>
+          <span data-role="pct" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0%</span>
         </footer>
       </main>
     `;
     this.root.hidden = false;
     this.barEl = this.root.querySelector('[data-role="bar"]')!;
-    window.requestAnimationFrame(() => {
-      if (this.barEl) this.barEl.style.width = '100%';
-    });
-    window.clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => this.onDone(), 950);
+    this.pctEl = this.root.querySelector('[data-role="pct"]')!;
+
+    this.cancelTimers();
+    const totalMs = 1700 + Math.random() * 700; // ~1.7s to 2.4s randomized loading
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / totalMs);
+      // Playful milestone curve: quick start, slight pause near 40% and 78%, smooth finish
+      let p: number;
+      if (t < 0.28) {
+        p = (t / 0.28) * 0.4;
+      } else if (t < 0.45) {
+        p = 0.4 + ((t - 0.28) / 0.17) * 0.06;
+      } else if (t < 0.72) {
+        p = 0.46 + ((t - 0.45) / 0.27) * 0.32;
+      } else if (t < 0.84) {
+        p = 0.78 + ((t - 0.72) / 0.12) * 0.05;
+      } else {
+        p = 0.83 + ((t - 0.84) / 0.16) * 0.17;
+      }
+
+      const pct = Math.min(100, Math.round(p * 100));
+      this.barEl.style.width = `${pct}%`;
+      this.pctEl.textContent = `${pct}%`;
+
+      if (t < 1) {
+        this.rafId = window.requestAnimationFrame(tick);
+      } else {
+        this.barEl.style.width = '100%';
+        this.pctEl.textContent = '100%';
+        this.doneTimer = window.setTimeout(() => this.onDone(), 180);
+      }
+    };
+
+    this.rafId = window.requestAnimationFrame(tick);
+  }
+
+  private cancelTimers(): void {
+    if (this.rafId !== undefined) {
+      window.cancelAnimationFrame(this.rafId);
+      this.rafId = undefined;
+    }
+    if (this.doneTimer !== undefined) {
+      window.clearTimeout(this.doneTimer);
+      this.doneTimer = undefined;
+    }
   }
 
   hide(): void {
-    window.clearTimeout(this.timer);
+    this.cancelTimers();
     this.root.hidden = true;
     this.root.innerHTML = '';
   }

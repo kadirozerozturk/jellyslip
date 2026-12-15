@@ -38,6 +38,9 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Generate Android App Icon & Splash
+        run: npx capacitor-assets generate --android
+
       - name: Build Debug APK
         run: |
           cd android
