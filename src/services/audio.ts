@@ -1,15 +1,151 @@
+// C-major pentatonic / warm cozy progression (Hz)
+const MELODY_STEPS: readonly (number | null)[] = [
+  523.25, 659.25, 783.99, null, 659.25, 587.33, 523.25, null,
+  440.0, 523.25, 659.25, null, 587.33, 523.25, 440.0, null,
+  349.23, 440.0, 523.25, null, 659.25, 587.33, 523.25, null,
+  392.0, 493.88, 587.33, null, 659.25, 587.33, 493.88, null,
+];
+
+const CHORD_ROOTS: readonly number[] = [
+  130.81, // C3
+  110.0, // A2
+  87.31, // F2
+  98.0, // G2
+];
+
 export class AudioManager {
   private ctx: AudioContext | null = null;
+  private bgmGain: GainNode | null = null;
+  private bgmFilter: BiquadFilterNode | null = null;
+  private bgmTimer: number | null = null;
+  private bgmStep = 0;
+  private bgmUnlocked = false;
+  private bgmPaused = false;
   private enabled = true;
 
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
+    if (!enabled) {
+      this.stopMusic();
+    } else if (this.bgmUnlocked && !this.bgmPaused) {
+      this.startMusic();
+    }
+  }
+
+  unlockAndStartMusic(): void {
+    this.bgmUnlocked = true;
+    if (this.enabled && !this.bgmPaused) {
+      this.startMusic();
+    }
+  }
+
+  setPaused(paused: boolean): void {
+    this.bgmPaused = paused;
+    if (paused) {
+      this.stopMusic();
+      if (this.ctx && this.ctx.state === 'running') {
+        void this.ctx.suspend();
+      }
+    } else if (this.enabled && this.bgmUnlocked) {
+      this.startMusic();
+    }
+  }
+
+  startMusic(): void {
+    if (!this.enabled || this.bgmPaused || this.bgmTimer !== null) return;
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    this.ensureBgmBus(ctx);
+    if (this.bgmGain) {
+      this.bgmGain.gain.setTargetAtTime(0.055, ctx.currentTime, 0.25);
+    }
+
+    const stepMs = 325;
+    this.scheduleBgmStep();
+    this.bgmTimer = window.setInterval(() => {
+      this.scheduleBgmStep();
+    }, stepMs);
+  }
+
+  stopMusic(): void {
+    if (this.bgmTimer !== null) {
+      window.clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
+    if (this.ctx && this.bgmGain) {
+      this.bgmGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.12);
+    }
+  }
+
+  private ensureBgmBus(ctx: AudioContext): void {
+    if (this.bgmGain && this.bgmFilter) return;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1400, ctx.currentTime);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    this.bgmFilter = filter;
+    this.bgmGain = gain;
+  }
+
+  private scheduleBgmStep(): void {
+    if (!this.enabled || this.bgmPaused || !this.ctx || !this.bgmFilter) return;
+    if (this.ctx.state !== 'running') return;
+
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const step = this.bgmStep % MELODY_STEPS.length;
+    this.bgmStep += 1;
+
+    // Warm pad/bass note at the start of every 8-step bar
+    if (step % 8 === 0) {
+      const root = CHORD_ROOTS[(step / 8) % CHORD_ROOTS.length];
+      this.playBgmNote(ctx, root, 2.3, 'triangle', 0.45, now);
+      this.playBgmNote(ctx, root * 1.5, 2.1, 'sine', 0.22, now);
+    }
+
+    // Soft kalimba-like melody note
+    const freq = MELODY_STEPS[step];
+    if (freq !== null) {
+      this.playBgmNote(ctx, freq, 0.42, 'sine', 0.35, now);
+    }
+  }
+
+  private playBgmNote(
+    ctx: AudioContext,
+    freq: number,
+    durationSec: number,
+    type: OscillatorType,
+    peak: number,
+    startTime: number,
+  ): void {
+    if (!this.bgmFilter) return;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    g.gain.setValueAtTime(0.0001, startTime);
+    g.gain.linearRampToValueAtTime(peak, startTime + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+    osc.connect(g);
+    g.connect(this.bgmFilter);
+    osc.start(startTime);
+    osc.stop(startTime + durationSec + 0.03);
   }
 
   private getContext(): AudioContext | null {
     if (!this.enabled || typeof window === 'undefined') return null;
     if (!this.ctx) {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (AudioCtx) {
         this.ctx = new AudioCtx();
       }

@@ -40,6 +40,13 @@ async function boot(): Promise<void> {
   const i18n = new I18n(save.state.settings.language);
   const audio = new AudioManager();
   audio.setEnabled(save.state.settings.sound);
+  const unlockAudio = () => {
+    audio.unlockAndStartMusic();
+    window.removeEventListener('pointerdown', unlockAudio, true);
+    window.removeEventListener('keydown', unlockAudio, true);
+  };
+  window.addEventListener('pointerdown', unlockAudio, true);
+  window.addEventListener('keydown', unlockAudio, true);
   const haptics = new HapticsManager();
   haptics.setEnabled(save.state.settings.haptics);
 
@@ -203,6 +210,7 @@ async function boot(): Promise<void> {
   });
 
   document.addEventListener('visibilitychange', () => {
+    audio.setPaused(document.hidden);
     if (!game.isRunning) return;
     if (document.hidden || router.current() !== 'gameplay') {
       game.loop.sleep();
