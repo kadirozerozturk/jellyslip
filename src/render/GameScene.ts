@@ -89,6 +89,9 @@ export class GameScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer: Phaser.Input.Pointer) => {
       this.handlePointerUp(pointer);
     });
+    this.input.on('pointerupoutside', (pointer: Phaser.Input.Pointer) => {
+      this.handlePointerUp(pointer);
+    });
     this.input.on(
       'wheel',
       (
@@ -305,9 +308,36 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  private pointerCanvasXY(pointer: Phaser.Input.Pointer): { x: number; y: number } {
+    const canvas = this.game.canvas;
+    const ev = pointer.event as MouseEvent | TouchEvent | PointerEvent | undefined;
+    if (canvas && ev) {
+      let clientX: number | undefined;
+      let clientY: number | undefined;
+      if ('changedTouches' in ev && ev.changedTouches && ev.changedTouches.length > 0) {
+        clientX = ev.changedTouches[0].clientX;
+        clientY = ev.changedTouches[0].clientY;
+      } else if ('clientX' in ev && typeof ev.clientX === 'number') {
+        clientX = ev.clientX;
+        clientY = ev.clientY;
+      }
+      if (clientX !== undefined && clientY !== undefined) {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          return {
+            x: ((clientX - rect.left) / rect.width) * canvas.width,
+            y: ((clientY - rect.top) / rect.height) * canvas.height,
+          };
+        }
+      }
+    }
+    return { x: pointer.x, y: pointer.y };
+  }
+
   private creatureAtPointer(pointer: Phaser.Input.Pointer): string | null {
     if (!this.trayView) return null;
-    const worldPt = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+    const pt = this.pointerCanvasXY(pointer);
+    const worldPt = this.cameras.main.getWorldPoint(pt.x, pt.y);
     const { gridW, gridH } = this.state.level;
     const cell = this.trayView.worldToCell(worldPt.x, worldPt.y, gridW, gridH);
     if (!cell) return null;
@@ -344,11 +374,12 @@ export class GameScene extends Phaser.Scene {
       return;
     }
 
+    const pt = this.pointerCanvasXY(pointer);
     this.tapCandidateId = this.creatureAtPointer(pointer);
     this.isPanning = false;
     this.gestureConsumed = false;
-    this.panStartX = pointer.x;
-    this.panStartY = pointer.y;
+    this.panStartX = pt.x;
+    this.panStartY = pt.y;
     this.camStartScrollX = this.cameras.main.scrollX;
     this.camStartScrollY = this.cameras.main.scrollY;
   }
@@ -372,8 +403,9 @@ export class GameScene extends Phaser.Scene {
 
     if (!pointer.isDown || this.gestureConsumed) return;
 
-    const dx = pointer.x - this.panStartX;
-    const dy = pointer.y - this.panStartY;
+    const pt = this.pointerCanvasXY(pointer);
+    const dx = pt.x - this.panStartX;
+    const dy = pt.y - this.panStartY;
     const dist = Math.hypot(dx, dy);
 
     // Swipe / slide in the creature's gaze direction

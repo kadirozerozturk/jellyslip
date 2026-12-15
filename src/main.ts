@@ -185,14 +185,20 @@ async function boot(): Promise<void> {
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     canvas.style.display = 'block';
+    canvas.style.touchAction = 'none';
+    game.scale.updateBounds();
   };
 
   router.setOnRouteChange((next) => {
     const isGameplay = next === 'gameplay';
     canvasHost.style.visibility = isGameplay ? 'visible' : 'hidden';
     if (game.isRunning) {
-      if (isGameplay) game.loop.wake();
-      else game.loop.sleep();
+      if (isGameplay) {
+        game.loop.wake();
+        window.requestAnimationFrame(() => game.scale.updateBounds());
+      } else {
+        game.loop.sleep();
+      }
     }
   });
 
