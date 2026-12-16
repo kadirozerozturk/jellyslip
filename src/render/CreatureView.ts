@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { Cell, Creature, Dir, DIR_VEC, JellyColor, ShapeKind } from '../core/types';
+import { normalizeSignature, SHAPE_CATALOG } from '../core/shapes';
 import { TrayMetrics } from './TrayView';
 
 export type Expression = 'happy' | 'worried' | 'excited';
@@ -62,42 +63,19 @@ function outlinePolygon(localCells: readonly Cell[]): Point[] {
 function pickFaceAnchor(
   localCells: readonly Cell[],
   kind: ShapeKind,
-  dir: Dir,
-  spanX: number,
-  spanY: number,
+  _dir: Dir,
+  _spanX: number,
+  _spanY: number,
   cellStep: number,
   cellGap: number,
 ): Point {
   const cellSize = cellStep - cellGap;
-
-  if (spanX > 1 && spanY === 1 && (dir === 'left' || dir === 'right')) {
-    const targetX = dir === 'left' ? 0 : spanX - 1;
-    return { x: targetX * cellStep + cellSize / 2, y: cellSize / 2 };
-  }
-  if (spanY > 1 && spanX === 1 && (dir === 'up' || dir === 'down')) {
-    const targetY = dir === 'up' ? 0 : spanY - 1;
-    return { x: cellSize / 2, y: targetY * cellStep + cellSize / 2 };
-  }
-  if (kind === 'L') {
-    const set = new Set(localCells.map((c) => `${c.x},${c.y}`));
-    const corner =
-      localCells.find((c) => {
-        let neighbors = 0;
-        if (set.has(`${c.x + 1},${c.y}`)) neighbors++;
-        if (set.has(`${c.x - 1},${c.y}`)) neighbors++;
-        if (set.has(`${c.x},${c.y + 1}`)) neighbors++;
-        if (set.has(`${c.x},${c.y - 1}`)) neighbors++;
-        return neighbors === 2;
-      }) ?? localCells[0];
-    return {
-      x: corner.x * cellStep + cellSize / 2,
-      y: corner.y * cellStep + cellSize / 2,
-    };
-  }
-
+  const { sig } = normalizeSignature(localCells);
+  const ori = SHAPE_CATALOG[kind].find((o) => o.sig === sig);
+  const fc = ori ? ori.faceCell : localCells[0];
   return {
-    x: (spanX * cellStep - cellGap) / 2,
-    y: (spanY * cellStep - cellGap) / 2,
+    x: fc.x * cellStep + cellSize / 2,
+    y: fc.y * cellStep + cellSize / 2,
   };
 }
 
@@ -214,6 +192,13 @@ function buildCreatureTexture(
   ctx.beginPath();
   ctx.ellipse(hlCx, hlCy, hlRx, hlRy, 0, 0, Math.PI * 2);
   ctx.fill();
+
+  // Subtle inner translucent rim highlight so tightly packed neighboring jellies read clearly
+  tracePath();
+  ctx.lineWidth = Math.max(1.5, 4.2 * f);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
   ctx.restore();
 
   // Outer 3px plum stroke

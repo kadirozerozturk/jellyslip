@@ -1,4 +1,4 @@
-import { DIFFICULTY_CURVE_CONFIG } from './difficultyConfig';
+import { LEVEL_DESIGN_CONFIG } from './levelDesign.config';
 
 export interface LevelPerformanceRecord {
   level: number;
@@ -8,11 +8,11 @@ export interface LevelPerformanceRecord {
 }
 
 /**
- * Computes an optional difficulty multiplier in [1 - maxNudge, 1 + maxNudge]
- * based on the player's last N completed levels (blocked taps + completion speed).
+ * Optional adaptive difficulty (disabled by default in LEVEL_DESIGN_CONFIG.adaptive.enabled).
+ * Nudges the target score by at most +/-10% based on the last 3 completed levels.
  */
 export function computeAdaptiveMultiplier(history: readonly LevelPerformanceRecord[]): number {
-  const cfg = DIFFICULTY_CURVE_CONFIG.adaptive;
+  const cfg = LEVEL_DESIGN_CONFIG.adaptive;
   if (!cfg.enabled || history.length === 0) return 1;
 
   const recent = history.slice(-cfg.windowSize);

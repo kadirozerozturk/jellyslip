@@ -1,5 +1,6 @@
 import { INITIAL_SAVE_DEFAULTS, REWARDS } from '../config';
 import { LevelPerformanceRecord } from '../core/adaptiveDifficulty';
+import { LEVEL_DESIGN_CONFIG } from '../core/levelDesign.config';
 import { JELLIES, JellyDef } from '../data/jellies';
 import { IStorage } from './storage/Storage';
 
@@ -153,7 +154,11 @@ export class SaveService {
       ];
     }
 
-    const coinsEarned = REWARDS.levelCompleteBase + stars * REWARDS.starBonus;
+    const isMilestone = levelNumber % LEVEL_DESIGN_CONFIG.rhythm.milestoneEvery === 0;
+    const baseEarned = REWARDS.levelCompleteBase + stars * REWARDS.starBonus;
+    const coinsEarned = isMilestone
+      ? baseEarned * LEVEL_DESIGN_CONFIG.rhythm.milestoneRewardMultiplier
+      : baseEarned;
     this.data.coins += coinsEarned;
 
     let newlyUnlockedJelly: JellyDef | null = null;

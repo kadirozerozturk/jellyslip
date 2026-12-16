@@ -1,3 +1,7 @@
+import { ShapeKind } from './shapes';
+
+export type { ShapeKind };
+
 export type Dir = 'up' | 'down' | 'left' | 'right';
 
 export type JellyColor = 'mint' | 'peach' | 'lavender' | 'sky' | 'lemon' | 'coral';
@@ -6,8 +10,6 @@ export interface Cell {
   x: number;
   y: number;
 }
-
-export type ShapeKind = '1x1' | '2x1' | '3x1' | 'L';
 
 export interface Creature {
   id: string;
@@ -18,10 +20,14 @@ export interface Creature {
 }
 
 export interface LevelMetrics {
-  initiallyFree: number;
-  avgChainDepth: number;
-  maxChainDepth: number;
+  jellyCount: number;
   density: number;
+  singleCellShare: number;
+  distinctShapes: number;
+  avgSize: number;
+  initiallyFree: number;
+  freeShare: number;
+  chainDepth: number;
   difficultyScore: number;
 }
 
@@ -32,6 +38,9 @@ export interface Level {
   creatures: Creature[];
   solution?: string[];
   seed?: number;
+  isBreather?: boolean;
+  isMilestone?: boolean;
+  targetScore?: number;
   metrics?: LevelMetrics;
 }
 

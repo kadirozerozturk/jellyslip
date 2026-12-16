@@ -14,6 +14,7 @@ export interface GameplayHudCallbacks {
   onUndo: () => void;
   onShuffle: () => void;
   onRewardedPowerup: () => void;
+  onFitView: () => void;
 }
 
 export class GameplayHud implements Screen {
@@ -26,6 +27,7 @@ export class GameplayHud implements Screen {
   private readonly traySlotEl: HTMLElement;
   private readonly modalOverlayEl: HTMLElement;
   private readonly plusOneLabelEl: HTMLElement;
+  private readonly fitBtnEl: HTMLButtonElement;
   private readonly countEls: Record<PowerupType, HTMLElement>;
   private pillFlashTimer?: number;
 
@@ -92,6 +94,19 @@ export class GameplayHud implements Screen {
       'relative flex-1 my-2 flex flex-col items-center justify-center pointer-events-none',
     );
     this.traySlotEl.id = 'tray-slot';
+
+    this.fitBtnEl = createEl(
+      'button',
+      'pointer-events-auto absolute bottom-2 right-0 px-3.5 py-1.5 rounded-full bg-surface-container-low border-2 border-outline-strong border-b-4 shadow-[0_4px_10px_rgba(59,42,77,0.12)] font-headline text-label-sm text-on-surface active:translate-y-[2px]',
+      this.i18n.t('hud.fit'),
+    );
+    this.fitBtnEl.type = 'button';
+    this.fitBtnEl.hidden = true;
+    this.fitBtnEl.addEventListener('click', () => {
+      this.audio.playButton();
+      this.callbacks.onFitView();
+    });
+    this.traySlotEl.appendChild(this.fitBtnEl);
 
     const footer = createEl(
       'footer',
@@ -198,6 +213,11 @@ export class GameplayHud implements Screen {
   refreshLocale(): void {
     this.levelLabelEl.textContent = this.i18n.t('hud.lv');
     this.plusOneLabelEl.textContent = this.i18n.t('hud.plusOne');
+    this.fitBtnEl.textContent = this.i18n.t('hud.fit');
+  }
+
+  setFitVisible(visible: boolean): void {
+    this.fitBtnEl.hidden = !visible;
   }
 
   refreshCounts(): void {

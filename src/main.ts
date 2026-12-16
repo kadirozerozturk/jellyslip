@@ -106,6 +106,7 @@ async function boot(): Promise<void> {
         audio.playClaim();
       }
     },
+    onFitView: () => gameScene?.resetView(),
   });
 
   // Home settings modal host

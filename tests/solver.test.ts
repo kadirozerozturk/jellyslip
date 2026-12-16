@@ -10,8 +10,8 @@ describe('solver and level validation', () => {
       gridW: 4,
       gridH: 4,
       creatures: [
-        { id: 'front', cells: [{ x: 2, y: 1 }], dir: 'up', color: 'mint', kind: '1x1' },
-        { id: 'back', cells: [{ x: 0, y: 1 }], dir: 'right', color: 'coral', kind: '1x1' },
+        { id: 'front', cells: [{ x: 2, y: 1 }], dir: 'up', color: 'mint', kind: 'Dot' },
+        { id: 'back', cells: [{ x: 0, y: 1 }], dir: 'right', color: 'coral', kind: 'Dot' },
       ],
     };
     const res = solve(level);
@@ -26,8 +26,8 @@ describe('solver and level validation', () => {
       gridW: 4,
       gridH: 4,
       creatures: [
-        { id: 'left', cells: [{ x: 1, y: 1 }], dir: 'right', color: 'peach', kind: '1x1' },
-        { id: 'right', cells: [{ x: 2, y: 1 }], dir: 'left', color: 'lavender', kind: '1x1' },
+        { id: 'left', cells: [{ x: 1, y: 1 }], dir: 'right', color: 'peach', kind: 'Dot' },
+        { id: 'right', cells: [{ x: 2, y: 1 }], dir: 'left', color: 'lavender', kind: 'Dot' },
       ],
     };
     const res = validateLevel(deadlock);
@@ -35,8 +35,8 @@ describe('solver and level validation', () => {
     expect(res.errors.some((e) => e.includes('unsolvable'))).toBe(true);
   });
 
-  it('validates the first 25 infinite procedural levels', () => {
-    for (let lv = 1; lv <= 25; lv++) {
+  it('validates the first 30 infinite procedural levels', () => {
+    for (let lv = 1; lv <= 30; lv++) {
       const level = getLevel(lv);
       const res = validateLevel(level);
       expect(res.errors, `Level ${lv} errors`).toEqual([]);

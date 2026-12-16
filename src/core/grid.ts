@@ -1,3 +1,4 @@
+import { normalizeSignature, SIG_TO_SHAPE } from './shapes';
 import { Cell, Creature, DIR_VEC, Level, ShapeKind } from './types';
 
 export function cellKey(x: number, y: number): string {
@@ -109,21 +110,36 @@ function isFourConnected(cells: readonly Cell[]): boolean {
 }
 
 export function inferShapeKind(cells: readonly Cell[]): ShapeKind | null {
-  if (cells.length === 1) return '1x1';
-  if (!isFourConnected(cells)) return null;
+  if (cells.length === 0 || !isFourConnected(cells)) return null;
+  const { sig } = normalizeSignature(cells);
+  return SIG_TO_SHAPE.get(sig) ?? null;
+}
 
-  if (cells.length === 2) return '2x1';
-  if (cells.length === 3) {
-    const allSameX = cells.every((c) => c.x === cells[0].x);
-    const allSameY = cells.every((c) => c.y === cells[0].y);
-    if (allSameX || allSameY) return '3x1';
-    const xs = cells.map((c) => c.x);
-    const ys = cells.map((c) => c.y);
-    const spanX = Math.max(...xs) - Math.min(...xs);
-    const spanY = Math.max(...ys) - Math.min(...ys);
-    if (spanX === 1 && spanY === 1) return 'L';
+export function hasTouchingSameColor(level: Level): boolean {
+  const { gridW, gridH, creatures } = level;
+  const occ = new Int16Array(gridW * gridH).fill(-1);
+  for (let i = 0; i < creatures.length; i++) {
+    for (const c of creatures[i].cells) {
+      if (c.x >= 0 && c.x < gridW && c.y >= 0 && c.y < gridH) {
+        occ[c.y * gridW + c.x] = i;
+      }
+    }
   }
-  return null;
+
+  for (let i = 0; i < creatures.length; i++) {
+    const color = creatures[i].color;
+    for (const c of creatures[i].cells) {
+      if (c.x + 1 < gridW) {
+        const j = occ[c.y * gridW + (c.x + 1)];
+        if (j >= 0 && j !== i && creatures[j].color === color) return true;
+      }
+      if (c.y + 1 < gridH) {
+        const j = occ[(c.y + 1) * gridW + c.x];
+        if (j >= 0 && j !== i && creatures[j].color === color) return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function validateStructure(level: Level): string[] {

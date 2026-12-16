@@ -7,8 +7,8 @@ const sampleLevel: Level = {
   gridW: 5,
   gridH: 5,
   creatures: [
-    { id: 'blocker', cells: [{ x: 3, y: 2 }], dir: 'up', color: 'mint', kind: '1x1' },
-    { id: 'waiting', cells: [{ x: 1, y: 2 }], dir: 'right', color: 'coral', kind: '1x1' },
+    { id: 'blocker', cells: [{ x: 3, y: 2 }], dir: 'up', color: 'mint', kind: 'Dot' },
+    { id: 'waiting', cells: [{ x: 1, y: 2 }], dir: 'right', color: 'coral', kind: 'Dot' },
   ],
 };
 

@@ -16,14 +16,6 @@ export interface TrayMetrics {
   unit: number; // proportional scale relative to 344px baseline
 }
 
-interface GateVisual {
-  container: Phaser.GameObjects.Container;
-  glow: Phaser.GameObjects.Graphics;
-  edge: Dir;
-  startLane: number;
-  endLane: number;
-}
-
 export function holeKey(edge: Dir, lane: number): string {
   return `${edge}:${lane}`;
 }
@@ -64,9 +56,6 @@ export class TrayView {
   readonly container: Phaser.GameObjects.Container;
   readonly metrics: TrayMetrics;
   private readonly scene: Phaser.Scene;
-  private readonly gates = new Map<string, GateVisual>();
-  private readonly lanePos = new Map<string, { x: number; y: number }>();
-  private gateContainerLayer?: Phaser.GameObjects.Container;
 
   constructor(
     scene: Phaser.Scene,
@@ -118,9 +107,7 @@ export class TrayView {
     };
 
     this.drawBakedTrayFrame(gridW, gridH);
-    this.gateContainerLayer = this.scene.add.container(0, 0);
-    this.container.add(this.gateContainerLayer);
-    this.drawExitGates(creatures);
+    void creatures;
   }
 
   private drawBakedTrayFrame(gridW: number, gridH: number): void {
@@ -208,163 +195,68 @@ export class TrayView {
     this.container.add(trayImg);
   }
 
-  refreshExitHoles(creatures: readonly Creature[]): void {
-    this.gateContainerLayer?.removeAll(true);
-    this.gates.clear();
-    this.lanePos.clear();
-    this.drawExitGates(creatures);
+  refreshExitHoles(_creatures: readonly Creature[]): void {
+    // No fixed exit holes in logic/visuals; board edges act as dynamic exits.
   }
 
-  private drawExitGates(creatures: readonly Creature[]): void {
-    const lanesByEdge: Record<Dir, Set<number>> = {
-      up: new Set<number>(),
-      down: new Set<number>(),
-      left: new Set<number>(),
-      right: new Set<number>(),
-    };
-
-    for (const creature of creatures) {
-      const { edge, lanes } = creatureExitLanes(creature);
-      for (const lane of lanes) {
-        lanesByEdge[edge].add(lane);
-      }
-    }
-
+  gulp(edge: Dir, lanes: readonly number[]): void {
+    if (lanes.length === 0) return;
     const { centerX, centerY, outerW, outerH, innerLeft, innerTop, cellStep, cellSize, unit } =
       this.metrics;
     const halfW = outerW / 2;
     const halfH = outerH / 2;
-    const wallThickness = 8 * unit;
-    const capRadius = 3.2 * unit;
+    const isHorizontalEdge = edge === 'up' || edge === 'down';
 
-    for (const edge of ['up', 'down', 'left', 'right'] as const) {
-      const sorted = Array.from(lanesByEdge[edge]).sort((a, b) => a - b);
-      if (sorted.length === 0) continue;
+    const minLane = Math.min(...lanes);
+    const maxLane = Math.max(...lanes);
+    const spanLen = Math.max(cellSize * 0.72, (maxLane - minLane) * cellStep + cellSize - 4 * unit);
 
-      // Merge consecutive lanes into contiguous doorway spans
-      const spans: { startLane: number; endLane: number }[] = [];
-      let start = sorted[0];
-      let prev = sorted[0];
-      for (let i = 1; i < sorted.length; i++) {
-        if (sorted[i] === prev + 1) {
-          prev = sorted[i];
-        } else {
-          spans.push({ startLane: start, endLane: prev });
-          start = sorted[i];
-          prev = sorted[i];
-        }
-      }
-      spans.push({ startLane: start, endLane: prev });
-
-      const isHorizontalEdge = edge === 'up' || edge === 'down';
-
-      for (const span of spans) {
-        const spanLen =
-          (span.endLane - span.startLane) * cellStep + cellSize - 4 * unit;
-        const gateLen = Math.max(cellSize * 0.72, spanLen);
-
-        let gx = centerX;
-        let gy = centerY;
-
-        if (isHorizontalEdge) {
-          const firstStart = innerLeft + span.startLane * cellStep;
-          const lastEnd = innerLeft + span.endLane * cellStep + cellSize;
-          gx = (firstStart + lastEnd) / 2;
-          gy = edge === 'up' ? centerY - halfH : centerY + halfH;
-        } else {
-          const firstStart = innerTop + span.startLane * cellStep;
-          const lastEnd = innerTop + span.endLane * cellStep + cellSize;
-          gx = edge === 'left' ? centerX - halfW : centerX + halfW;
-          gy = (firstStart + lastEnd) / 2;
-        }
-
-        const w = isHorizontalEdge ? gateLen : wallThickness;
-        const h = isHorizontalEdge ? wallThickness : gateLen;
-
-        const gateContainer = this.scene.add.container(gx, gy);
-
-        // 1. Cut out the plum tray border cleanly so it forms an open doorway
-        const cutout = this.scene.add.graphics();
-        cutout.fillStyle(0xfff9f1, 1);
-        cutout.fillRect(-w / 2, -h / 2, w, h);
-
-        // 2. Soft recessed doorway threshold inside the opening
-        const threshold = this.scene.add.graphics();
-        const tInset = 1.5 * unit;
-        const tw = isHorizontalEdge ? w : w - tInset * 2;
-        const th = isHorizontalEdge ? h - tInset * 2 : h;
-        threshold.fillStyle(0xdfd0f0, 0.72);
-        threshold.fillRoundedRect(-tw / 2, -th / 2, tw, th, 3 * unit);
-        threshold.lineStyle(Math.max(1, 1.5 * unit), 0xb89fd4, 0.9);
-        threshold.strokeRoundedRect(-tw / 2, -th / 2, tw, th, 3 * unit);
-
-        // 3. Rounded Deep Plum end-posts where the tray border meets the doorway
-        const posts = this.scene.add.graphics();
-        posts.fillStyle(0x3b2a4d, 1);
-        if (isHorizontalEdge) {
-          posts.fillCircle(-w / 2, 0, capRadius);
-          posts.fillCircle(w / 2, 0, capRadius);
-        } else {
-          posts.fillCircle(0, -h / 2, capRadius);
-          posts.fillCircle(0, h / 2, capRadius);
-        }
-
-        // 4. Sky-blue gulp glow overlay
-        const glow = this.scene.add.graphics();
-        glow.fillStyle(0x7cc4ff, 0.88);
-        glow.fillRoundedRect(-tw / 2 - 2 * unit, -th / 2 - 2 * unit, tw + 4 * unit, th + 4 * unit, 4 * unit);
-        glow.setAlpha(0);
-
-        gateContainer.add([cutout, threshold, glow, posts]);
-        (this.gateContainerLayer ?? this.container).add(gateContainer);
-
-        const gateVisual: GateVisual = {
-          container: gateContainer,
-          glow,
-          edge,
-          startLane: span.startLane,
-          endLane: span.endLane,
-        };
-
-        for (let lane = span.startLane; lane <= span.endLane; lane++) {
-          const key = holeKey(edge, lane);
-          this.gates.set(key, gateVisual);
-          const lx = isHorizontalEdge ? innerLeft + lane * cellStep + cellSize / 2 : gx;
-          const ly = isHorizontalEdge ? gy : innerTop + lane * cellStep + cellSize / 2;
-          this.lanePos.set(key, { x: lx, y: ly });
-        }
-      }
+    let gx = centerX;
+    let gy = centerY;
+    if (isHorizontalEdge) {
+      gx = (innerLeft + minLane * cellStep + innerLeft + maxLane * cellStep + cellSize) / 2;
+      gy = edge === 'up' ? centerY - halfH : centerY + halfH;
+    } else {
+      gx = edge === 'left' ? centerX - halfW : centerX + halfW;
+      gy = (innerTop + minLane * cellStep + innerTop + maxLane * cellStep + cellSize) / 2;
     }
+
+    const w = isHorizontalEdge ? spanLen : 8 * unit;
+    const h = isHorizontalEdge ? 8 * unit : spanLen;
+
+    const pulse = this.scene.add.graphics({ x: gx, y: gy });
+    pulse.fillStyle(0x7cc4ff, 0.85);
+    pulse.fillRoundedRect(-w / 2, -h / 2, w, h, 4 * unit);
+    pulse.lineStyle(2 * unit, 0x3b2a4d, 0.9);
+    pulse.strokeRoundedRect(-w / 2, -h / 2, w, h, 4 * unit);
+    this.container.add(pulse);
+
+    this.scene.tweens.add({
+      targets: pulse,
+      scaleX: 1.15,
+      scaleY: 1.15,
+      alpha: 0,
+      duration: 320,
+      ease: 'Quad.easeOut',
+      onComplete: () => pulse.destroy(),
+    });
   }
 
-  gulp(edge: Dir, lanes: readonly number[]): void {
-    const pulsed = new Set<GateVisual>();
-    for (const lane of lanes) {
-      const gate = this.gates.get(holeKey(edge, lane));
-      if (!gate || pulsed.has(gate)) continue;
-      pulsed.add(gate);
-
-      gate.glow.setAlpha(1);
-      this.scene.tweens.killTweensOf([gate.container, gate.glow]);
-      this.scene.tweens.add({
-        targets: gate.container,
-        scaleX: 1.06,
-        scaleY: 1.06,
-        duration: 130,
-        yoyo: true,
-        ease: 'Back.easeOut',
-      });
-      this.scene.tweens.add({
-        targets: gate.glow,
-        alpha: 0,
-        duration: 320,
-        ease: 'Quad.easeOut',
-      });
+  holeWorldPos(edge: Dir, lane: number): { x: number; y: number } {
+    const { centerX, centerY, outerW, outerH, innerLeft, innerTop, cellStep, cellSize } =
+      this.metrics;
+    const halfW = outerW / 2;
+    const halfH = outerH / 2;
+    if (edge === 'up') {
+      return { x: innerLeft + lane * cellStep + cellSize / 2, y: centerY - halfH };
     }
-  }
-
-  holeWorldPos(edge: Dir, lane: number): { x: number; y: number } | null {
-    return this.lanePos.get(holeKey(edge, lane)) ?? null;
+    if (edge === 'down') {
+      return { x: innerLeft + lane * cellStep + cellSize / 2, y: centerY + halfH };
+    }
+    if (edge === 'left') {
+      return { x: centerX - halfW, y: innerTop + lane * cellStep + cellSize / 2 };
+    }
+    return { x: centerX + halfW, y: innerTop + lane * cellStep + cellSize / 2 };
   }
 
   worldToCell(wx: number, wy: number, gridW: number, gridH: number): { x: number; y: number } | null {
@@ -377,7 +269,5 @@ export class TrayView {
 
   destroy(): void {
     this.container.destroy(true);
-    this.gates.clear();
-    this.lanePos.clear();
   }
 }

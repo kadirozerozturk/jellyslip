@@ -105,6 +105,7 @@ export class GameScene extends Phaser.Scene {
         const nextZoom = Phaser.Math.Clamp(cam.zoom - dy * 0.0015, 1, this.maxZoom);
         cam.setZoom(nextZoom);
         this.clampCameraScroll();
+        this.hud.setFitVisible(cam.zoom > 1.05);
       },
     );
   }
@@ -196,10 +197,11 @@ export class GameScene extends Phaser.Scene {
       this.state.level.creatures,
     );
 
-    this.zoomEnabled = Math.max(gridW, gridH) > 10;
+    this.zoomEnabled = Math.max(gridW, gridH) >= 12;
     this.maxZoom = this.zoomEnabled
       ? Math.min(2.8, Math.max(1.5, (40 * this.dpr) / this.trayView.metrics.cellStep))
       : 1;
+    this.hud.setFitVisible(false);
 
     this.rebuildOccupancyGrid();
 
@@ -347,6 +349,13 @@ export class GameScene extends Phaser.Scene {
     return this.state.remaining[idx].id;
   }
 
+  resetView(): void {
+    const cam = this.cameras.main;
+    cam.setZoom(1);
+    cam.setScroll(0, 0);
+    this.hud.setFitVisible(false);
+  }
+
   private clampCameraScroll(): void {
     if (!this.trayView) return;
     const cam = this.cameras.main;
@@ -396,6 +405,7 @@ export class GameScene extends Phaser.Scene {
         const ratio = dist / this.lastPinchDist;
         cam.setZoom(Phaser.Math.Clamp(cam.zoom * ratio, 1, this.maxZoom));
         this.clampCameraScroll();
+        this.hud.setFitVisible(cam.zoom > 1.05);
       }
       this.lastPinchDist = dist;
       return;

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
+    "calibrate": "node -e \"require('esbuild').buildSync({entryPoints:['scripts/calibrate.ts'],bundle:true,platform:'node',outfile:'calibration/_calibrate.cjs'});\" && node calibration/_calibrate.cjs",
     "preview": "vite preview"
   },
   "dependencies": {

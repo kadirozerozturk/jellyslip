@@ -1,4 +1,5 @@
-import { canExit, validateStructure } from './grid';
+import { canExit, hasTouchingSameColor, validateStructure } from './grid';
+import { computeDifficultyScore } from './levelDesign.config';
 import { Creature, DIR_VEC, Level, LevelMetrics } from './types';
 
 export interface SolveResult {
@@ -28,14 +29,11 @@ export function solve(level: Level): SolveResult {
   if (n === 0) return { solvable: true, order: [], rounds: 0 };
 
   const occ = new Int16Array(gridW * gridH).fill(-1);
-  let occupiedCells = 0;
   for (let i = 0; i < n; i++) {
     for (const c of creatures[i].cells) {
       occ[c.y * gridW + c.x] = i;
-      occupiedCells++;
     }
   }
-  void occupiedCells;
 
   const active = new Uint8Array(n).fill(1);
   let remainingCount = n;
@@ -92,18 +90,28 @@ export function computeLevelMetrics(level: Level): LevelMetrics {
   const n = creatures.length;
   if (n === 0) {
     return {
-      initiallyFree: 0,
-      avgChainDepth: 0,
-      maxChainDepth: 0,
+      jellyCount: 0,
       density: 0,
+      singleCellShare: 0,
+      distinctShapes: 0,
+      avgSize: 0,
+      initiallyFree: 0,
+      freeShare: 0,
+      chainDepth: 0,
       difficultyScore: 0,
     };
   }
 
   const occ = new Int16Array(gridW * gridH).fill(-1);
   let occupiedCells = 0;
+  let singleCells = 0;
+  const shapesSeen = new Set<string>();
+
   for (let i = 0; i < n; i++) {
-    for (const c of creatures[i].cells) {
+    const cr = creatures[i];
+    shapesSeen.add(cr.kind);
+    if (cr.cells.length === 1) singleCells++;
+    for (const c of cr.cells) {
       occ[c.y * gridW + c.x] = i;
       occupiedCells++;
     }
@@ -113,7 +121,6 @@ export function computeLevelMetrics(level: Level): LevelMetrics {
   let remainingCount = n;
   let round = 0;
   let initiallyFree = 0;
-  let sumDepth = 0;
   const roundFree: number[] = [];
 
   while (remainingCount > 0) {
@@ -146,7 +153,6 @@ export function computeLevelMetrics(level: Level): LevelMetrics {
     if (round === 1) {
       initiallyFree = roundFree.length;
     }
-    sumDepth += round * roundFree.length;
 
     for (const idx of roundFree) {
       active[idx] = 0;
@@ -157,20 +163,23 @@ export function computeLevelMetrics(level: Level): LevelMetrics {
     remainingCount -= roundFree.length;
   }
 
-  const maxChainDepth = round;
-  const avgChainDepth = sumDepth / n;
+  const chainDepth = round;
+  const freeShare = initiallyFree / n;
   const density = occupiedCells / (gridW * gridH);
-  const difficultyScore =
-    density * 45 +
-    avgChainDepth * 14 +
-    maxChainDepth * 6 +
-    12 / Math.max(1, initiallyFree);
+  const singleCellShare = singleCells / n;
+  const distinctShapes = shapesSeen.size;
+  const avgSize = occupiedCells / n;
+  const difficultyScore = computeDifficultyScore(freeShare, chainDepth, density, n);
 
   return {
-    initiallyFree,
-    avgChainDepth,
-    maxChainDepth,
+    jellyCount: n,
     density,
+    singleCellShare,
+    distinctShapes,
+    avgSize,
+    initiallyFree,
+    freeShare,
+    chainDepth,
     difficultyScore,
   };
 }
@@ -179,6 +188,10 @@ export function validateLevel(level: Level): ValidationResult {
   const errors = validateStructure(level);
   if (errors.length > 0) {
     return { valid: false, errors, rounds: 0, order: [] };
+  }
+
+  if (hasTouchingSameColor(level)) {
+    errors.push('Touching jellies share the same color');
   }
 
   const result = solve(level);
